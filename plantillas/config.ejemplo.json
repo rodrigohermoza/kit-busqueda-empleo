@@ -1,0 +1,46 @@
+{
+  "_nota": "Tu IA rellena este archivo después de la entrevista (perfil.md). Los términos son ejemplos: cámbialos por los de TU carrera.",
+  "persona": { "pais": "Peru", "ciudad": "Lima", "idioma_postulaciones": "es" },
+  "busqueda": {
+    "linkedin": {
+      "ubicacion": "Lima, Peru",
+      "ubicacion_remoto": "Peru",
+      "dias": 7,
+      "paginas": 2,
+      "niveles": "1,2,3",
+      "_niveles": "1 prácticas, 2 entry level, 3 asociado, 4 mid-senior, 5 director, 6 ejecutivo. Separados por coma.",
+      "pausa_seg": 7,
+      "max_429": 5,
+      "terminos": ["analista de datos", "analista junior", "business intelligence", "asistente de planeamiento"],
+      "terminos_remoto": ["analista de datos"]
+    },
+    "computrabajo": {
+      "dominio": "pe.computrabajo.com",
+      "ciudad_slug": "lima",
+      "dias": 7,
+      "paginas": 2,
+      "terminos": ["analista-de-datos", "analista-junior", "analista-bi", "asistente-de-planeamiento"]
+    },
+    "bumeran": {
+      "_nota": "Solo si tu país tiene Bumeran. Perú: site_id BMPE en www.bumeran.com.pe.",
+      "site_id": "BMPE",
+      "dias": 7,
+      "terminos": ["analista de datos", "analista junior", "business intelligence"]
+    },
+    "filtros": {
+      "titulo_incluye": "anali|analy|asistente|junior|jr|trainee|datos|data|bi\\b|planea|proces|mejora",
+      "titulo_excluye": "senior|\\bsr\\b|jefe|gerente|manager|head|director|lead\\b|l[ií]der|supervisor|coordinador|practicante|pr[aá]cticas|intern\\b|vendedor|ventas|asesor|call center",
+      "max_anios": 3
+    }
+  },
+  "preferencias": {
+    "sueldo_objetivo": 0,
+    "sueldo_min": 0,
+    "sueldo_max": 0,
+    "moneda": "PEN",
+    "modalidades_ok": ["presencial", "híbrido", "remoto"],
+    "zonas_ok": [],
+    "empresas_no": [],
+    "tipos_no": ["practicas"]
+  }
+}
