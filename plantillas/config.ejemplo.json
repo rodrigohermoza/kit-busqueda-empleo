@@ -27,6 +27,31 @@
       "dias": 7,
       "terminos": ["analista de datos", "analista junior", "business intelligence"]
     },
+    "bolsas": {
+      "_nota": "APIs públicas y gratis (scripts/buscar_bolsas.py). Activa las que te sirvan con \"activo\": true.",
+      "terminos": ["analista", "data analyst", "datos"],
+      "getonboard": { "activo": true, "pais": "PE", "paginas": 2, "_pais": "Código de 2 letras: PE, CO, CL, MX, AR..." },
+      "remotive": { "activo": false, "ubicacion_incluye": "latam|latin|americas|south america|worldwide|anywhere" },
+      "himalayas": { "activo": false, "pais": "Peru" }
+    },
+    "empresas": {
+      "_nota": "Páginas de empleo de empresas (scripts/buscar_empresas.py): Workday, Greenhouse, Lever o Teamtailor. Una URL por empresa.",
+      "portales": [
+        "https://utec.teamtailor.com/jobs",
+        "https://abbott.wd5.myworkdayjobs.com/abbottcareers"
+      ],
+      "terminos_workday": ["analyst", "analista", "data"],
+      "ubicacion_incluye": "peru|perú|lima|remote|remoto|latam|latin america"
+    },
+    "indeed": {
+      "_nota": "Opcional: necesita instalar JobSpy (scripts/buscar_indeed.py). Usa el nombre del país en inglés.",
+      "pais": "Peru",
+      "ciudad": "Lima",
+      "dias": 7,
+      "por_termino": 30,
+      "google": true,
+      "terminos": ["analista de datos", "analista junior", "business intelligence"]
+    },
     "filtros": {
       "titulo_incluye": "anali|analy|asistente|junior|jr|trainee|datos|data|bi\\b|planea|proces|mejora",
       "titulo_excluye": "senior|\\bsr\\b|jefe|gerente|manager|head|director|lead\\b|l[ií]der|supervisor|coordinador|practicante|pr[aá]cticas|intern\\b|vendedor|ventas|asesor|call center",

@@ -16,11 +16,17 @@ Si tu IA vive solo en el navegador, igual puedes usar todo; tú haces la parte d
 - Pide también el `perfil.md` y el `config.json` actualizados y reemplázalos en `mis-datos/`.
 
 ## Búsqueda
-1. Doble clic en `buscar.bat` (Windows) o `sh buscar.sh` (Mac). Corre Computrabajo y LinkedIn (puede tardar).
+1. Doble clic en `buscar.bat` (Windows) o `sh buscar.sh` (Mac). Corre Computrabajo, bolsas con API, portales de
+   empresas y LinkedIn (puede tardar).
 2. Sube al chat los archivos nuevos de `mis-datos/salidas/` (los `.tsv` de hoy).
 3. Pide: *"Filtra, dime cuáles valen la pena y dame las URL para bajar el detalle."*
 4. Corre `py scripts\detalle.py URL1 URL2 ...` y sube `mis-datos/salidas/<fecha>-detalles.txt`.
 5. Pide la tabla final y los comandos `tracker.py agregar ...` para registrarlas; córrelos.
+
+## Seguimiento
+- `py scripts\tracker.py pendientes`: pega el resultado en el chat para que te diga qué toca hoy.
+- `py scripts\tracker.py exportar`: crea un Excel con todo tu registro (en `mis-datos\salidas\`).
+- Para entrevistas, sube también `docs/entrevistas.md` al proyecto de ChatGPT o a la Gem.
 
 ## Postular
 Abre cada oferta, pega en el chat las preguntas del formulario y copia las respuestas. Tú envías.

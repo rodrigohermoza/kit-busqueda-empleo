@@ -44,7 +44,8 @@ Habla en español, claro y breve. Explica lo técnico como a alguien que no prog
 - Si busca puestos de tipos distintos (p. ej. datos y procesos), crea **variantes** en `mis-datos/cv-versiones/AAAA-MM/cv-<variante>.md` que reordenan y enfatizan, sin inventar.
 - Para revisarlo: `python scripts/cv_a_html.py` → abre el `.html` en el navegador → Imprimir → Guardar como PDF. Comprueba que quepa en una página. Muestra el resultado y espera aprobación.
 - Ofrece una versión en inglés si la persona tiene inglés intermedio o más.
-- Sugiere (no cambies) mejoras para su LinkedIn: titular, "Acerca de", habilidades. Los perfiles los edita la persona.
+- Sugiere (no cambies) mejoras para su LinkedIn con `docs/linkedin.md`: titular, "Acerca de", aptitudes y alertas de empleo. Los perfiles los edita la persona.
+- Si quiere un CV con diseño más cuidado, ofrece las opciones de `docs/herramientas.md` (RenderCV, Reactive Resume).
 
 ## Fase 3 — Perfil de búsqueda y filtros
 
@@ -54,15 +55,19 @@ Con la entrevista, completa con la persona `mis-datos/perfil.md` (qué busca) y 
 - `filtros.titulo_incluye` / `titulo_excluye`: expresiones regulares simples (palabras separadas por `|`).
 - `filtros.max_anios`: cuántos años de experiencia pedidos aún vale la pena intentar (normalmente los que tiene + 1 o 2).
 - `preferencias`: sueldo objetivo y rango (con moneda), modalidades, zonas, empresas que no quiere.
+- `bolsas`: activa Get on Board (y Remotive/Himalayas si tiene inglés y quiere remoto); `empresas.portales`: 5–30 páginas de empleo de empresas de su rubro; `indeed`: solo si va a usar JobSpy.
 Muéstrale el resultado en lenguaje simple y confírmalo.
 
 ## Fase 4 — Buscar ofertas (rutina; ver `docs/busqueda.md`)
 
 1. `python scripts/buscar_computrabajo.py` (rápido).
-2. `python scripts/buscar_linkedin.py` (lento: 10–40 min; una vez al día; puede correr en segundo plano).
-3. Bumeran (si aplica): `python scripts/bumeran_js.py` y sigue las instrucciones (se hace en el navegador).
-4. Otras fuentes según el perfil: alertas de empleo que lleguen al correo, portales de empresas objetivo, programas trainee, bolsas de la universidad, Indeed (si tu herramienta tiene el conector).
-5. Lee las salidas en `mis-datos/salidas/`, descarta lo que no encaja por título, y baja el texto completo de las candidatas con `python scripts/detalle.py <url> <url> ...`.
+2. `python scripts/buscar_bolsas.py` (rápido): Get on Board y, si están activas, Remotive y Himalayas.
+3. `python scripts/buscar_empresas.py`: portales de empleo de empresas objetivo (`config.json` → `empresas.portales`). Ayuda a la persona a armar esa lista con empresas de su rubro.
+4. `python scripts/buscar_linkedin.py` (lento: 10–40 min; una vez al día; puede correr en segundo plano).
+5. Bumeran (si aplica): `python scripts/bumeran_js.py` y sigue las instrucciones (se hace en el navegador).
+6. Indeed y Google Jobs: con tu conector de Indeed si lo tienes; si no, `python scripts/buscar_indeed.py` (pide permiso antes de instalar JobSpy: `docs/herramientas.md`).
+7. Otras fuentes: alertas de empleo en el correo (`docs/linkedin.md`), programas trainee, bolsas de la universidad.
+8. Lee las salidas en `mis-datos/salidas/`, descarta lo que no encaja por título, y baja el texto completo de las candidatas con `python scripts/detalle.py <url> <url> ...`.
 
 ## Fase 5 — Evaluar y presentar
 
@@ -77,13 +82,16 @@ Para cada candidata, evalúa con el texto completo del aviso:
 
 - La persona decide a cuáles. Tú rellenas los campos de texto (preguntas abiertas, carta breve, pretensión salarial según su perfil) y **te detienes antes de enviar**.
 - Revisa que la moneda del sueldo sea la correcta y que no haya valores precargados equivocados.
+- Si la oferta lleva varios días en la lista, revisa antes que siga abierta: `python scripts/vigente.py <url>` (o `--tracker`).
 - Al confirmar que envió: `python scripts/tracker.py estado <n> Postulada`.
 
 ## Fase 7 — Seguimiento
 
 - Si tienes acceso a su correo, busca respuestas, rechazos y entrevistas; si no, pídele que te pegue los correos.
 - Actualiza estados (`Respondió`, `Evaluación`, `Entrevista`, `Rechazada`…) y anota fechas límite (pruebas en línea, entrevistas).
-- Para entrevistas: prepara con la persona respuestas STAR basadas en su perfil real, preguntas para el entrevistador y qué decir del sueldo.
+- Al inicio de cada sesión de seguimiento: `python scripts/tracker.py pendientes` (fechas límite, procesos en curso y postuladas sin respuesta). Escribe las fechas como AAAA-MM-DD en las notas para que aparezcan ahí.
+- Para pruebas y entrevistas sigue `docs/entrevistas.md`: banco de historias STAR desde su perfil real, hoja de una página por entrevista, pruebas comunes (PI, Evaluar, AIRA) y qué decir del sueldo.
+- Si la persona quiere ver todo en Excel: `python scripts/tracker.py exportar` (crea un `.xlsx` en `mis-datos/salidas/`).
 
 ## Cierre de cada sesión
 
@@ -106,4 +114,4 @@ Sigue `docs/sin-terminal.md`: la persona ejecuta los scripts con doble clic (`bu
 | `mis-datos/vistos.txt` | Avisos ya vistos (lo llenan los scripts; no se edita a mano). |
 | `mis-datos/salidas/` | Resultados de cada búsqueda, con fecha. |
 | `mis-datos/bitacora.md` | Diario de sesiones. |
-| `docs/` | Guías: instalación, entrevista, búsqueda, postulación, uso sin terminal. |
+| `docs/` | Guías: instalación, entrevista para el CV, búsqueda, postulación, entrevistas y pruebas, LinkedIn, herramientas extra, uso sin terminal. |
