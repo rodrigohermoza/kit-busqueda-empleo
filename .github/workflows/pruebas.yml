@@ -11,13 +11,15 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.8", "3.12"]
-        exclude:
+        exclude:  # Python 3.8 ya no existe para las imágenes nuevas de Ubuntu y Mac; se prueba en Windows
           - os: macos-latest
+            python: "3.8"
+          - os: ubuntu-latest
             python: "3.8"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - name: Pruebas (sin internet)
