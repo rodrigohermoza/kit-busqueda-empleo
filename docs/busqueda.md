@@ -9,7 +9,7 @@ y `/` por `\` en las rutas. Las salidas quedan en `mis-datos/salidas/` con la fe
    activas en `config.json`, Remotive y Himalayas (100 % remoto).
 3. **Portales de empresas** (2–10 min): `python scripts/buscar_empresas.py` → las páginas de empleo (Workday,
    Greenhouse, Lever, Teamtailor) de las empresas que pongas en `config.json` → `empresas.portales`.
-4. **LinkedIn** (10–40 min, en segundo plano): `python scripts/buscar_linkedin.py`
+4. **LinkedIn**: primero tus alertas del correo con `python scripts/alertas_linkedin.py` (ver `docs/linkedin.md`); luego, si hace falta, la búsqueda pública (10–40 min, en segundo plano): `python scripts/buscar_linkedin.py`
 5. **Bumeran** (Perú y algunos países; desde el navegador): `python scripts/bumeran_js.py` y sigue sus pasos.
 6. **Indeed y Google Jobs** (opcional): `python scripts/buscar_indeed.py` (necesita instalar JobSpy, ver
    `docs/herramientas.md`) o, si tu IA tiene conector de Indeed, úsalo.

@@ -16,6 +16,11 @@ import time
 import urllib.error
 import urllib.request
 
+try:  # opcional: pide las páginas como un Chrome real (pip install curl_cffi). Sin él, todo funciona igual.
+    from curl_cffi import requests as _cffi
+except Exception:
+    _cffi = None
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -91,7 +96,13 @@ class Cliente:
             self.pedidos += 1
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-PE,es;q=0.9"})
             try:
-                if Cliente.usar_curl:
+                if _cffi is not None:
+                    r = _cffi.get(url, impersonate="chrome", timeout=timeout,
+                                  headers={"Accept-Language": "es-PE,es;q=0.9"})
+                    if r.status_code >= 400:
+                        raise urllib.error.HTTPError(url, r.status_code, "curl_cffi", None, None)
+                    h = r.text
+                elif Cliente.usar_curl:
                     h = self._curl(url, timeout)
                 else:
                     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -208,3 +219,62 @@ def agregar_vistos(datos, fuente, ids):
 def urls_del_tracker(datos):
     ruta = os.path.join(datos, "postulaciones.md")
     return open(ruta, encoding="utf-8").read() if os.path.exists(ruta) else ""
+
+
+# ---------- Avisos ya registrados aunque no tengan URL (empresa + palabras del puesto) ----------
+
+_VACIAS = {"de", "y", "en", "la", "el", "del", "para", "con", "a", "e", "jr", ""}
+
+
+def _normal(x):
+    import unicodedata
+    x = unicodedata.normalize("NFKD", str(x).lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9 ]", " ", x)
+
+
+def claves_tracker(tracker):
+    """(primera palabra de la empresa, palabras del puesto) de cada fila de postulaciones.md."""
+    out = []
+    for m in re.finditer(r"^\|\s*\d+\s*\|[^|]*\|([^|]*)\|([^|]*)\|", tracker, re.M):
+        e = _normal(m.group(1)).split()[:1]
+        out.append((e[0] if e else "", set(_normal(m.group(2)).split()) - _VACIAS))
+    return out
+
+
+def ya_en_tracker(titulo, empresa, claves):
+    """True si la misma empresa ya tiene en el tracker un puesto con 60 % o más de palabras en común.
+
+    Sirve para avisos que llegan por otra vía (alerta de LinkedIn de algo que postulaste por Computrabajo).
+    """
+    e = _normal(empresa).split()[:1]
+    t = set(_normal(titulo).split()) - _VACIAS
+    for ce, ct in claves:
+        if ce and e and ce[:5] == e[0][:5] and ct and t and len(t & ct) / min(len(t), len(ct)) >= 0.6:
+            return True
+    return False
+
+
+# ---------- Pausa entre corridas después de un bloqueo ----------
+
+def _ruta_pausas(datos):
+    return os.path.join(datos, ".pausas.json")
+
+
+def en_pausa(datos, fuente):
+    """Devuelve la hora (texto) hasta la que la fuente está en pausa, o '' si se puede consultar."""
+    try:
+        hasta = json.load(open(_ruta_pausas(datos), encoding="utf-8")).get(fuente, 0)
+    except Exception:
+        return ""
+    return datetime.datetime.fromtimestamp(hasta).strftime("%H:%M") if hasta > time.time() else ""
+
+
+def poner_pausa(datos, fuente, minutos_min=30, minutos_max=60):
+    """Tras un bloqueo (429), no volver a consultar esa fuente hasta dentro de 30-60 min."""
+    try:
+        p = json.load(open(_ruta_pausas(datos), encoding="utf-8"))
+    except Exception:
+        p = {}
+    p[fuente] = time.time() + random.uniform(minutos_min, minutos_max) * 60
+    json.dump(p, open(_ruta_pausas(datos), "w", encoding="utf-8"))
+    return datetime.datetime.fromtimestamp(p[fuente]).strftime("%H:%M")

@@ -39,6 +39,7 @@ python scripts/iniciar.py                    # crea mis-datos/ (una vez)
 python scripts/buscar_computrabajo.py        # ofertas nuevas de Computrabajo
 python scripts/buscar_bolsas.py              # Get on Board y bolsas remotas (API gratis)
 python scripts/buscar_empresas.py            # páginas de empleo de tus empresas objetivo
+python scripts/alertas_linkedin.py           # tus alertas de LinkedIn guardadas del correo (sin tocar LinkedIn)
 python scripts/buscar_linkedin.py            # ofertas nuevas de LinkedIn (una vez al día)
 python scripts/buscar_indeed.py              # Indeed y Google Jobs (opcional: instala JobSpy)
 python scripts/bumeran_js.py                 # código para buscar en Bumeran desde el navegador

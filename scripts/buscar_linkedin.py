@@ -12,6 +12,9 @@ Cuidados para no saturar a LinkedIn (y que no te limite):
   - Pausa aleatoria entre pedidos y espera creciente si responde 429; tras varios 429
     seguidos se detiene y guarda lo avanzado. No usa proxies ni cambia de identidad.
   - El detalle se pide solo para los avisos que ya pasaron el filtro (la parte más cara).
+  - Si LinkedIn la limitó, no vuelve a consultar en 30-60 min aunque la corras de nuevo.
+  - Si tienes instalado curl_cffi (opcional), lo usa para pedir las páginas como un Chrome real;
+    si no, usa la biblioteca estándar. No hace falta instalar nada.
 
 Uso:  python scripts/buscar_linkedin.py [--dias 7] [--paginas 2] [--max-detalle 60] [--datos CARPETA]
 """
@@ -21,8 +24,8 @@ import os
 import re
 import urllib.parse
 
-from comun import (Cliente, Limitado, agregar_vistos, cargar_config, cargar_vistos, carpeta_datos, log, salida,
-                   urls_del_tracker)
+from comun import (Cliente, Limitado, agregar_vistos, cargar_config, cargar_vistos, carpeta_datos, claves_tracker,
+                   en_pausa, log, poner_pausa, salida, urls_del_tracker, ya_en_tracker)
 
 LISTA = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
 DETALLE = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/"
@@ -86,6 +89,9 @@ def main():
     ruta = salida(datos, "linkedin.tsv")
     if os.path.exists(ruta) and not a.forzar:
         raise SystemExit(f"Ya hubo una pasada hoy ({ruta}). LinkedIn limita si se repite; vuelve mañana o usa --forzar.")
+    pausa = en_pausa(datos, "li")
+    if pausa:
+        raise SystemExit(f"LinkedIn te limitó hace poco: espera hasta las {pausa} para no alargar el bloqueo.")
     dias, paginas = a.dias or li.get("dias", 7), a.paginas or li.get("paginas", 2)
     cli = Cliente(pausa=li.get("pausa_seg", 7), max_429=li.get("max_429", 5))
     niveles = "&f_E=" + urllib.parse.quote(li["niveles"]) if li.get("niveles") else ""
@@ -101,9 +107,11 @@ def main():
         for q in remotos:
             listar(cli, q, li.get("ubicacion_remoto", li["ubicacion"]), dias, paginas, niveles + "&f_WT=2", avisos)
     except Limitado:
-        log("LinkedIn está limitando: corto la lista aquí y sigo con lo que hay.")
+        log(f"LinkedIn está limitando: corto la lista aquí y sigo con lo que hay (pausa hasta las {poner_pausa(datos, 'li')}).")
+    claves = claves_tracker(tracker)
     pasan = {i: v for i, v in avisos.items() if i not in vistos and i not in tracker
-             and (not inc or inc.search(v["titulo"])) and not (exc and exc.search(v["titulo"]))}
+             and (not inc or inc.search(v["titulo"])) and not (exc and exc.search(v["titulo"]))
+             and not ya_en_tracker(v["titulo"], v["empresa"], claves)}
     orden = sorted(pasan, key=lambda i: pasan[i]["fecha"], reverse=True)
     log(f"{len(avisos)} avisos listados, {len(pasan)} nuevos pasan el filtro de título.")
     sin_detalle = False
@@ -116,7 +124,7 @@ def main():
                     v.update(detalle(cli, i))
                 except Limitado:
                     sin_detalle = True
-                    log("LinkedIn está limitando: los avisos restantes quedan sin detalle.")
+                    log(f"LinkedIn está limitando: los avisos restantes quedan sin detalle (pausa hasta las {poner_pausa(datos, 'li')}).")
             v["veredicto"] = veredicto(v, fil.get("max_anios", 3)) if v.get("nivel") or v.get("anios") else "sin detalle"
             v["url"] = f"https://www.linkedin.com/jobs/view/{i}"
             f.write("\t".join([i] + [str(v.get(k, "")).replace("\t", " ") for k in COLS[1:]]) + "\n")

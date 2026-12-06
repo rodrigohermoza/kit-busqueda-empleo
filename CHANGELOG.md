@@ -1,5 +1,13 @@
 # Cambios
 
+## 2026-12-06
+- **LinkedIn por correo:** `scripts/alertas_linkedin.py` lee tus alertas de empleo (archivos `.eml` o texto copiado en `mis-datos/alertas/`) y deja una tabla con los avisos nuevos que pasan tus filtros. No consulta LinkedIn salvo con `--detalle`.
+- **Repetidos por otra vía:** LinkedIn y las alertas ya no muestran avisos que estén en tu tracker con la misma empresa y casi el mismo puesto, aunque los hayas postulado por otra web y no tengan el mismo enlace.
+- **Pausa tras un bloqueo:** si LinkedIn responde 429, `buscar_linkedin.py` no vuelve a consultar en 30-60 minutos aunque lo corras de nuevo.
+- **curl_cffi opcional:** si está instalado, las descargas se hacen como un Chrome real. Sin él todo funciona igual.
+- **Abrir muchas pestañas de una vez:** `scripts/abrir_pestanas.py` para IAs que manejan Chrome con un grupo de pestañas (por ejemplo, Claude in Chrome).
+- `docs/herramientas.md`: qué es Apify, cuánto cuesta y sus cuidados.
+
 ## 2026-11-29
 - **Nuevas fuentes de ofertas**
   - `scripts/buscar_bolsas.py`: Get on Board (Latinoamérica, tech y datos), Remotive y Himalayas (remoto). Usa sus APIs públicas y gratuitas, sin cuenta.

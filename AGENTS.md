@@ -63,7 +63,7 @@ Muéstrale el resultado en lenguaje simple y confírmalo.
 1. `python scripts/buscar_computrabajo.py` (rápido).
 2. `python scripts/buscar_bolsas.py` (rápido): Get on Board y, si están activas, Remotive y Himalayas.
 3. `python scripts/buscar_empresas.py`: portales de empleo de empresas objetivo (`config.json` → `empresas.portales`). Ayuda a la persona a armar esa lista con empresas de su rubro.
-4. `python scripts/buscar_linkedin.py` (lento: 10–40 min; una vez al día; puede correr en segundo plano).
+4. LinkedIn, primero por correo: si lees el correo de la persona, guarda el texto de sus alertas de LinkedIn en `mis-datos/alertas/` y corre `python scripts/alertas_linkedin.py` (no toca LinkedIn). Después, si hace falta más, `python scripts/buscar_linkedin.py` (lento: 10–40 min; una vez al día; si LinkedIn la limita, respeta la pausa que deja).
 5. Bumeran (si aplica): `python scripts/bumeran_js.py` y sigue las instrucciones (se hace en el navegador).
 6. Indeed y Google Jobs: con tu conector de Indeed si lo tienes; si no, `python scripts/buscar_indeed.py` (pide permiso antes de instalar JobSpy: `docs/herramientas.md`).
 7. Otras fuentes: alertas de empleo en el correo (`docs/linkedin.md`), programas trainee, bolsas de la universidad.
@@ -76,7 +76,7 @@ Para cada candidata, evalúa con el texto completo del aviso:
 - Puntaje de 1 a 5 (4+ muy bueno, 3–4 vale la pena, <3 solo si la persona quiere). Indica qué variante de CV usar.
 - Presenta una **tabla**: # · Empresa · Puesto · Fuente · Puntaje · CV · nota corta (sueldo, años, modalidad).
 - Registra cada una con `python scripts/tracker.py agregar --empresa ... --puesto ... --url ... --puntaje ... --fuente ... --notas ...` (estado inicial Evaluada).
-- Si controlas un navegador, abre las ofertas en pestañas para que la persona las revise.
+- Si controlas un navegador, abre las ofertas en pestañas para que la persona las revise. Para abrir muchas de una vez y en orden dentro de tu grupo de pestañas: `python scripts/abrir_pestanas.py --tracker 12-30` (ver su ayuda).
 
 ## Fase 6 — Postular (ver `docs/postular.md`)
 

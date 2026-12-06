@@ -17,6 +17,8 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import comun  # noqa: E402
 import buscar_empresas  # noqa: E402
 import vigente  # noqa: E402
+import alertas_linkedin  # noqa: E402
+import abrir_pestanas  # noqa: E402
 
 
 def correr(*args, datos):
@@ -126,6 +128,76 @@ class TestVigente(unittest.TestCase):
                   "Proceso de selección cerrado"):
             self.assertTrue(vigente.CERRADA.search(t), t)
         self.assertFalse(vigente.CERRADA.search("Postula ahora a este puesto"))
+
+
+ALERTA = """Tu alerta de empleo para analista de datos en Lima
+Nuevos empleos coinciden con tus preferencias.
+Gestionar alertas: https://www.linkedin.com/comm/jobs/alerts?x=1
+
+Analista de base de datos
+Laboratorio Uno
+Área metropolitana de Lima
+Ver anuncio de empleo: https://www.linkedin.com/comm/jobs/view/111/?trackingId=a
+
+---------------------------------------------------------
+
+Analista de People Analytics
+Clínica Dos
+San Isidro
+
+Esta empresa busca personal activamente
+Solicitar con perfil y CV
+Ver anuncio de empleo: https://www.linkedin.com/comm/jobs/view/222/?trackingId=b
+
+---------------------------------------------------------
+Tu alerta de empleo para analista BI en Lima
+
+Data Analyst Operaciones
+Tienda Tres
+Lima
+
+2 antiguos empleados
+Ver anuncio de empleo: https://www.linkedin.com/comm/jobs/view/333/?x=c
+---------------------------------------------------------
+"""
+
+
+class TestAlertas(Base):
+    def test_parsear(self):
+        a = alertas_linkedin.parsear(ALERTA)
+        self.assertEqual(sorted(a), ["111", "222", "333"])
+        self.assertEqual((a["222"]["titulo"], a["222"]["empresa"], a["222"]["lugar"]),
+                         ("Analista de People Analytics", "Clínica Dos", "San Isidro"))
+        self.assertEqual(a["333"]["empresa"], "Tienda Tres")
+        self.assertEqual(a["333"]["alerta"], "analista BI en Lima")
+
+    def test_repetido_por_otra_via(self):
+        trk = "| 1 | 2026-12-01 | Tienda Tres S.A. | Data Analyst - Operaciones | 3.0 | Postulada | Computrabajo | | |\n"
+        claves = comun.claves_tracker(trk)
+        self.assertTrue(comun.ya_en_tracker("Data Analyst Operaciones", "Tienda Tres", claves))
+        self.assertFalse(comun.ya_en_tracker("Analista de Pricing", "Tienda Tres", claves))
+        self.assertFalse(comun.ya_en_tracker("Data Analyst Operaciones", "Otra Empresa", claves))
+
+    def test_script_completo(self):
+        os.makedirs(os.path.join(self.datos, "alertas"), exist_ok=True)
+        with open(os.path.join(self.datos, "alertas", "a.txt"), "w", encoding="utf-8") as f:
+            f.write(ALERTA)
+        correr("alertas_linkedin.py", datos=self.datos)
+        sal = os.path.join(self.datos, "salidas")
+        tsv = [x for x in os.listdir(sal) if x.endswith("linkedin-alertas.tsv")][0]
+        self.assertIn("jobs/view/", open(os.path.join(sal, tsv), encoding="utf-8").read())
+
+    def test_pausa(self):
+        self.assertEqual(comun.en_pausa(self.datos, "li"), "")
+        comun.poner_pausa(self.datos, "li")
+        self.assertNotEqual(comun.en_pausa(self.datos, "li"), "")
+
+
+class TestAbrirPestanas(unittest.TestCase):
+    def test_js(self):
+        j = abrir_pestanas.js(["https://a.pe/1", "https://a.pe/2"])
+        self.assertIn('["https://a.pe/1", "https://a.pe/2"]', j)
+        self.assertIn("window.open", j)
 
 
 if __name__ == "__main__":

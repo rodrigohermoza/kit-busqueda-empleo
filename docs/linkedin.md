@@ -23,7 +23,10 @@ Las alertas llegan solas al correo y no cuentan como búsquedas tuyas:
 2. Filtra por nivel de experiencia (Prácticas/Sin experiencia/Asociado según tu caso) y "Publicado en la última semana".
 3. Activa **"Crear alerta"** (o "Activar alerta de empleo") y elige frecuencia **diaria** por correo.
 4. Repite para 10–20 términos clave. Haz lo mismo en Computrabajo, Bumeran e Indeed.
-5. Si tu IA lee tu correo, pídele: *"Revisa las alertas de empleo de esta semana y dime cuáles encajan."*
+5. Si tu IA lee tu correo, pídele: *"Guarda el texto de mis alertas de LinkedIn de esta semana en mis-datos/alertas/ y corre alertas_linkedin.py."*
+6. Sin IA con correo: en Gmail abre cada alerta, ⋮ > **Descargar mensaje** (archivo `.eml`) y guárdalo en `mis-datos/alertas/`. Luego `python scripts/alertas_linkedin.py`.
+   - El script quita lo que ya viste o ya está en tu tracker (aunque lo hayas postulado por otra web) y aplica tus filtros.
+   - Con `--detalle` agrega años pedidos y postulantes (consulta LinkedIn con pausas; si te limita, se detiene).
 
 ## Postular por LinkedIn
 - "Solicitud sencilla": el sueldo va solo en números (`3500`). Revisa la moneda.
