@@ -35,3 +35,7 @@ leen una web y devuelven los datos en una tabla. Hay varios para empleos de Link
   del actor: mira cuándo se actualizó y cuántas personas lo usan. Nunca le des tu usuario o tus cookies de LinkedIn:
   usa solo actores que digan "no login / no cookies".
 - **Clave de API:** si tu IA la va a usar, guárdala fuera de la carpeta del kit (o en `mis-datos/`, que no se sube a git).
+- **Script del kit:** `python scripts/buscar_apify.py --prueba` (1 término, ~US$0.003) y luego `python scripts/buscar_apify.py`.
+  Usa los términos de LinkedIn de tu `config.json`, rota entre pasadas, se detiene antes de gastar más de `--tope` (US$0.30 por
+  defecto) y deja `mis-datos/salidas/AAAA-MM-DD-apify.tsv` más un `.json` con las descripciones completas. La clave se lee de la
+  variable `APIFY_TOKEN`, del Llavero en Mac (servicio `apify-token`) o de `mis-datos/.apify-token`.

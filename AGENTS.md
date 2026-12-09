@@ -63,7 +63,7 @@ Muéstrale el resultado en lenguaje simple y confírmalo.
 1. `python scripts/buscar_computrabajo.py` (rápido).
 2. `python scripts/buscar_bolsas.py` (rápido): Get on Board y, si están activas, Remotive y Himalayas.
 3. `python scripts/buscar_empresas.py`: portales de empleo de empresas objetivo (`config.json` → `empresas.portales`). Ayuda a la persona a armar esa lista con empresas de su rubro.
-4. LinkedIn, primero por correo: si lees el correo de la persona, guarda el texto de sus alertas de LinkedIn en `mis-datos/alertas/` y corre `python scripts/alertas_linkedin.py` (no toca LinkedIn). Después, si hace falta más, `python scripts/buscar_linkedin.py` (lento: 10–40 min; una vez al día; si LinkedIn la limita, respeta la pausa que deja).
+4. LinkedIn, primero por correo: si lees el correo de la persona, guarda el texto de sus alertas de LinkedIn en `mis-datos/alertas/` y corre `python scripts/alertas_linkedin.py` (no toca LinkedIn). Después, si hace falta más, `python scripts/buscar_linkedin.py` (lento: 10–40 min; una vez al día; si LinkedIn la limita, respeta la pausa que deja). Si LinkedIn sigue bloqueado y la persona tiene cuenta en Apify (de pago por uso, ver `docs/herramientas.md`), pide permiso y usa `python scripts/buscar_apify.py`.
 5. Bumeran (si aplica): `python scripts/bumeran_js.py` y sigue las instrucciones (se hace en el navegador).
 6. Indeed y Google Jobs: con tu conector de Indeed si lo tienes; si no, `python scripts/buscar_indeed.py` (pide permiso antes de instalar JobSpy: `docs/herramientas.md`).
 7. Otras fuentes: alertas de empleo en el correo (`docs/linkedin.md`), programas trainee, bolsas de la universidad.
